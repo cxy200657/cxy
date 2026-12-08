@@ -59,7 +59,7 @@ public class EmployeeController {
     public R<Employee> login(HttpServletRequest request, @RequestBody Employee employee){
         String username = employee.getUsername();
         if (StringUtils.isEmpty(username) || StringUtils.isEmpty(employee.getPassword())){
-            return R.error("用户名或密码不能为空");
+            return loginError(400, "用户名或密码不能为空");
         }
 
         //1.检查账号是否处于锁定状态
@@ -68,7 +68,7 @@ public class EmployeeController {
             long now = System.currentTimeMillis();
             if (failure.lockUntil > now){
                 long remainMinutes = (failure.lockUntil - now + 59999) / 60000;
-                return R.error("密码错误次数过多，账号已锁定，请" + remainMinutes + "分钟后重试");
+                return loginError(4001, "密码错误次数过多，账号已锁定，请" + remainMinutes + "分钟后重试");
             }
             //锁定已过期，清除旧记录
             if (now - failure.windowStart >= LOCK_DURATION_MILLIS){
@@ -104,7 +104,18 @@ public class EmployeeController {
         //7.登录成功，清除该账号的失败次数，将员工的id存入到session并返回登陆成功结果
         LOGIN_FAILURES.remove(username);
         request.getSession().setAttribute("employee",emp.getId());
-        return R.success(emp);
+        R<Employee> result = R.success(emp);
+        result.setCode(200);
+        return result;
+    }
+
+    /**
+     * 按约定返回登录业务码：400 参数为空，4001 密码错误/登录失败
+     */
+    private R<Employee> loginError(int code, String message){
+        R<Employee> result = R.error(message);
+        result.setCode(code);
+        return result;
     }
 
     /**
@@ -125,9 +136,9 @@ public class EmployeeController {
 
         log.info("账号[{}]登录失败，5分钟内第{}次", username, failure.count);
         if (failure.lockUntil > 0){
-            return R.error("密码错误次数过多，账号已锁定5分钟");
+            return loginError(4001, "密码错误次数过多，账号已锁定5分钟");
         }
-        return R.error("用户名或密码错误，还可尝试" + (MAX_LOGIN_FAILURES - failure.count) + "次");
+        return loginError(4001, "用户名或密码错误，还可尝试" + (MAX_LOGIN_FAILURES - failure.count) + "次");
     }
 
     /**
