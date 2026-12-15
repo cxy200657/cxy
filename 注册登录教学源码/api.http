@@ -4,7 +4,7 @@
 #  用法：
 #    1. 先启动 AuthApplication（端口 8090）
 #    2. 按顺序点每条请求左边的 ▶
-#    3. 第 1 条返回的 token，复制粘贴到下面的
+#    3. 点第 1 条登录成功后，adminToken 会自动保存，无需手动复制
 #    4. 再点第 2 条，观察「带令牌」和「不带令牌」的区别
 #
 #  没有 IDEA 也可以用 curl，每条请求下面都附了 curl 命令
@@ -12,7 +12,7 @@
 
 @host = http://localhost:8090
 
-# 登录成功后把返回的 token 粘到这里（很长的一串，以 eyJ 开头）
+# 运行第 1 条 / 第 13 条后会自动保存 token；也可以手动粘贴到下面
 @adminToken = 请替换成管理端登录返回的token
 @userToken = 请替换成用户登录返回的token
 
@@ -25,6 +25,10 @@ Content-Type: application/json
   "username": "admin",
   "password": "123456"
 }
+
+> {%
+    client.global.set("adminToken", response.body.data.token);
+%}
 
 
 
@@ -143,6 +147,10 @@ Content-Type: application/json
   "phone": "13800001111",
   "code": "123456"
 }
+
+> {%
+    client.global.set("userToken", response.body.data.token);
+%}
 
 
 ### 14. 用户端登录 —— 第二次（同一个手机号）
