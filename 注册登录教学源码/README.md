@@ -111,7 +111,7 @@ curl -X POST http://localhost:8090/admin/login \
 }
 ```
 
-把 `token` 那串复制出来，粘到 `api.http` 顶部的 `@adminToken` 后面，就能测试需要登录的接口了。
+先点第 1 条「管理端登录」，请求脚本会自动把返回结果里的 `token` 字段保存到 `adminToken`，直接点后面的请求即可，无需手动复制。
 
 ---
 
