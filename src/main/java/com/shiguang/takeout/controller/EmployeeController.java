@@ -71,4 +71,12 @@ public class EmployeeController {
             @RequestParam(required = false) Integer status) {
         return Result.success(employeeService.list(name, status));
     }
+
+
+    @PutMapping("/employees/disable")
+    public Result<Void> batchDisable(@RequestBody List<Long> ids) {
+        employeeService.batchDisable(ids);
+        return Result.success();
+    }
+
 }

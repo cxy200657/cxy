@@ -68,4 +68,17 @@
         order by id
     </select>
 
+
+    <update id="batchDisable">
+        UPDATE employee
+        SET status = 0
+        WHERE id IN
+        <foreach collection="ids" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </update>
+
+
+
+
 </mapper>

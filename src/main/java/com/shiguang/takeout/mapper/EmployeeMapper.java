@@ -33,4 +33,7 @@ public interface EmployeeMapper {
 
     /** 条件查询：name 模糊匹配、status 精确匹配，都为 null 时查全部 */
     List<Employee> list(@Param("name") String name, @Param("status") Integer status);
+
+    void batchDisable(@Param("ids") List<Long> ids);
+
 }

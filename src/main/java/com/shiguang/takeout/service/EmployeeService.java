@@ -19,6 +19,7 @@ import java.util.List;
  */
 @Service
 @RequiredArgsConstructor
+
 public class EmployeeService {
 
     /** 新增账号时的默认密码 */
@@ -132,4 +133,10 @@ public class EmployeeService {
         update.setPassword(passwordEncoder.encode(dto.getNewPassword()));
         employeeMapper.update(update);
     }
+
+
+    public void batchDisable(List<Long> ids) {
+        employeeMapper.batchDisable(ids);
+    }
+
 }

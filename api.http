@@ -196,3 +196,10 @@ token: {{adminToken}}
 # 期望：code=1，返回姓名包含「王」且 status=1（启用）的员工
 GET {{host}}/admin/employees?name=王&status=1
 token: {{adminToken}}
+
+
+### 20.批量停用
+PUT {{host}}/admin/employees/disable
+token: {{adminToken}}
+Content-Type: application/json
+[1,2,3]
